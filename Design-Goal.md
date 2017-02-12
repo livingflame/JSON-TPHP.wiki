@@ -25,10 +25,13 @@ the equivalence between templates and formatters.
 directory.jsont:
 
 Workers:
+
     {.repeated section workers}
       {@|template user-profile}
     {.end}
+
 Supervisor:
+
     {supervisor|template user-profile}
 
 user-profile.jsont:
@@ -36,6 +39,7 @@ user-profile.jsont:
     {name} / {job}
 
 data dictionary:
+
     { 
       "workers": [
         {"name": "Alice", "job": "tooth extractor"},
