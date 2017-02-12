@@ -72,6 +72,7 @@ This is what Django's "template inheritance" helps you with.
 Example:
 
 page.jsont:
+
     {.define :TITLE}
       Welcome, {user}
     {.end}
@@ -82,6 +83,7 @@ page.jsont:
     {.end}
 
 STYLE.jsont:
+
     <head>
       {.section :TITLE}<title>{:@}</title>{.end}
     </head>
@@ -113,6 +115,7 @@ The way this works is:
 2.
 
 Syntax for section:
+
     <head>
       {.section :TITLE}<title>{:@}</title>{.end}
     </head>
@@ -122,7 +125,6 @@ Syntax for section:
 To test if a template exists in the template group:
 
     {.if template TITLE}<title>{.template TITLE}</title>{.end}
-
 
 This is analogous to:
 
