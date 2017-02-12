@@ -61,5 +61,5 @@ Occasionally, you may want a comment that would not end up rendering in your HTM
         This is a longer, more verbose,
         mulitline comment for when
         you have much more to say
-    {END##}
+    {##END}
 
