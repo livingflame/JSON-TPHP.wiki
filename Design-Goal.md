@@ -1,7 +1,6 @@
-Design Notes for Posterity
-==========================
+#Design Notes for Posterity
 
-XXX Explain how these 2 things related XXX
+##Explain how these 2 things related
 
 Originally I described how you could reuse templates "manually" -- "reusing the
 inside" by using a template as a formatter, and "reusing the outside" by
@@ -26,25 +25,25 @@ the equivalence between templates and formatters.
 directory.jsont:
 
 Workers:
-{.repeated section workers}
-  {@|template user-profile}
-{.end}
+    {.repeated section workers}
+      {@|template user-profile}
+    {.end}
 Supervisor:
-{supervisor|template user-profile}
+    {supervisor|template user-profile}
 
 user-profile.jsont:
 
-{name} / {job}
+    {name} / {job}
 
 data dictionary:
-{ 
-  "workers": [
-    {"name": "Alice", "job": "tooth extractor"},
-    {"name": "Bob",   "job": "snow shoveler"},
-    ]
-  "supervisor":
-    {"name": "Carl",  "job": "pencil pusher"},
-}
+    { 
+      "workers": [
+        {"name": "Alice", "job": "tooth extractor"},
+        {"name": "Bob",   "job": "snow shoveler"},
+        ]
+      "supervisor":
+        {"name": "Carl",  "job": "pencil pusher"},
+    }
 
 Each item in the repeated section is a record, and it is formatted by another
 template.
@@ -58,8 +57,7 @@ This is useful for factoring large templates into components that can be
 reused.
 
 
-"Reusing the outside"
----------------------
+###Reusing the outside
 
 For "reusing the outside", a common pattern is to have a common "style" for
 HTML pages, while fields like the title and body differ for each page.
@@ -70,22 +68,22 @@ This is what Django's "template inheritance" helps you with.
 Example:
 
 page.jsont:
-{.define :TITLE}
-  Welcome, {user}
-{.end}
+    {.define :TITLE}
+      Welcome, {user}
+    {.end}
 
-{.define :BODY}
-  <h3>{:TITLE}</h3>
-  You have {points} points.
-{.end}
+    {.define :BODY}
+      <h3>{:TITLE}</h3>
+      You have {points} points.
+    {.end}
 
 STYLE.jsont:
-<head>
-  {.section :TITLE}<title>{:@}</title>{.end}
-</head>
-<body>
-{:BODY}
-</body>
+    <head>
+      {.section :TITLE}<title>{:@}</title>{.end}
+    </head>
+    <body>
+    {:BODY}
+    </body>
 
 Note that the BODY template can reference "TITLE", which I don't believe
 Django's template inheritance can handle.  This nicely falls out of the common
@@ -111,37 +109,36 @@ The way this works is:
 2.
 
 Syntax for section:
-<head>
-  {.section :TITLE}<title>{:@}</title>{.end}
-</head>
+    <head>
+      {.section :TITLE}<title>{:@}</title>{.end}
+    </head>
 
-<title>{.template TITLE}</title>
+    <title>{.template TITLE}</title>
 
 To test if a template exists in the template group:
 
-{.if template TITLE}<title>{.template TITLE}</title>{.end}
+    {.if template TITLE}<title>{.template TITLE}</title>{.end}
 
-# the
 
 This is analogous to:
 
-{.section TITLE}<title>{@}</title>{.end}
+    {.section TITLE}<title>{@}</title>{.end}
 
 except the context isn't changed.
 
 
-Whitespace Options (Python)
-------------------
+###Whitespace Options (Python)
+
 
 If you want to precisely control the whitespace in the output but want to
 maintain a readable, nicely indented template, use the "strip-line" whitespace
 option.
 
-{.OPTION strip-line}
-  {.repeated section name}
-    {@},
-  {.end}
-{.end}
+    {.OPTION strip-line}
+      {.repeated section name}
+        {@},
+      {.end}
+    {.end}
 
 Instead of getting:
 
@@ -150,43 +147,42 @@ Instead of getting:
 because of the leading indent, you will get "a,b,c,".
 
 
-Multiline Comments (Python)
-------------------
+###Multiline Comments (Python)
 
-{##BEGIN}
-{##END}
-
+    {##BEGIN}
+    {##END}
 
 
-"Pre-Formatters" (Python)
-------------
+
+###"Pre-Formatters" (Python)
+
 
 TODO: Describe
 
-{.repeated section dict | pairs}
-  {key} {value}
-{.end}
+    {.repeated section dict | pairs}
+      {key} {value}
+    {.end}
 
-{.repeated section dict | sort}
-  {key} {value}
-{.end}
+    {.repeated section dict | sort}
+      {key} {value}
+    {.end}
 
 
-Predicates (Python, JavaScript)
-----------
+##Predicates (Python, JavaScript)
+
 
 JSON Template has two kinds of "user-defined functions" -- formatters and
 predicates.
 
 Predicates are used in the if statement:
 
-{.section num_users}
-  {.if singular}  {# tests if the cursor num_users is equal to 1}
-    {@} user.
-  {.or}
-    {@} users.
-  {.end}
-{.end}
+    {.section num_users}
+      {.if singular}  {# tests if the cursor num_users is equal to 1}
+        {@} user.
+      {.or}
+        {@} users.
+      {.end}
+    {.end}
 
 'singular' is a predicate name.  Predicate names must be registered and
 associated a function that takes the current context and returns a boolean.
@@ -195,14 +191,14 @@ associated a function that takes the current context and returns a boolean.
 The most common type of test is to test whether an attribute is "true".  This is
 done with the "test" predicate:
 
-{.if test debug}
-  <i>Rendered in {seconds} seconds</i>
-{.end}
+    {.if test debug}
+      <i>Rendered in {seconds} seconds</i>
+    {.end}
 
 Since this is so common, we provide a synonym for this -- instead of "if test
 <name>", you can just use "<name>?" :
 
-{.debug?}
-  <i>Rendered in {seconds} seconds</i>
-{.end}
+    {.debug?}
+      <i>Rendered in {seconds} seconds</i>
+    {.end}
 
