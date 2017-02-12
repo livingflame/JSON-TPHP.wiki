@@ -1,0 +1,1 @@
+Formatters can be used to control the formatting of data for a given variable.
